@@ -11,6 +11,14 @@ var bounds = {
     "sps": [0, 32],
 };
 
+function toastHandle() {
+    let toastElem = $('#toast');
+    if (toastElem.css('visibility') == 'hidden') {
+        toastElem.addClass('toastActive');
+        setTimeout(function () { toastElem.removeClass('toastActive'); }, 2400);
+    }
+}
+
 //increments and decrements at specific places to prevent calculate() from running more than once from a single user input
 var calcQueue = 0;
 
@@ -85,7 +93,7 @@ function checkCustomMods() {
 }
 
 // auto-calc stats and current HP on change
-$(".level").keyup(function() {
+$(".level").keyup(function () {
     var poke = $(this).closest(".poke-info");
     calcHP(poke);
     calcStats(poke);
@@ -243,7 +251,7 @@ $(".sd .base, .sd .evs, .sd .ivs, .sd .avs, .sd .sps").bind("keyup change", func
 $(".sp .base, .sp .evs, .sp .ivs, .sp .avs, .sp .sps").bind("keyup change", function() {
     calcStat($(this).closest(".poke-info"), 'sp');
 });
-$(".evs").bind("keyup change", function() {
+$(".evs").bind("keyup change", function () {
     calcEvTotal($(this).closest(".poke-info"));
 });
 $(".ivs").bind("keyup change", function () {
@@ -400,7 +408,7 @@ $(".hp-bar").on("input", function () {
 
 $(".tera-type").bind("keyup change", function () {
     var poke = $(this).closest(".poke-info");
-    teraStellarBtns(poke, poke.find(".tera").prop("checked"), $(this).val() === 'Stellar')
+    teraStellarBtns(poke, poke.find(".tera").prop("checked"), $(this).val() === 'Stellar');
 });
 
 function teraStellarBtns(poke, isTera, isStellar) {
@@ -754,7 +762,7 @@ $(".status").bind("keyup change", function() {
 });
 
 // auto-update move details on select
-$(".move-selector").change(function() {
+$(".move-selector").change(function () {
     var moveName = $(this).val();
     var move = moves[moveName] || moves['(No Move)'];
     var moveGroupObj = $(this).parent();
@@ -1203,7 +1211,7 @@ $(".set-selector").change(function () {
         dontCheckHiddenPower = true;
         if (pokemonName in setdex && setName in setdex[pokemonName]) {
             var set = setdex[pokemonName][setName];
-            if ($.isEmptyObject(setdexCustom) == false && pokemonName in setdexCustom && setName in setdexCustom[pokemonName] && !LEFT_SIDEBAR_NAMES.includes(setName) && !RIGHT_SIDEBAR_NAMES.includes(setName)) {
+            if ($.isEmptyObject(setdexCustom) == false && pokemonName in setdexCustom && setName in setdexCustom[pokemonName] && checkSetName(setName)) {
                 $(this).closest(".poke-info").find(".setCalc").val(setName);
                 $(this).closest(".poke-info").find(".delset").show();
             }
@@ -1305,6 +1313,7 @@ $(".set-selector").change(function () {
                 pokeObj.find(".friendship").val(70);
             }
         }
+		$(this).closest(".poke-info").find(".setCalc").val(setName);
         abilityObj.change();
         var formeObj = $(this).siblings().find(".forme").parent();
         itemObj.prop("disabled", false);
@@ -1347,6 +1356,16 @@ $(".set-selector").change(function () {
 
     calcQueue--;
 });
+
+function checkSetName(setName) {
+    if (['7.5', '9.5'].includes(gen)) {
+        return !LEFT_SIDEBAR_NAMES.includes(setName) && !RIGHT_SIDEBAR_NAMES.includes(setName);
+    }
+    else {
+        let teamNameIdx = setName.indexOf(' Team Slot ');
+        return teamNameIdx == -1 || !(Object.keys(SAVED_TEAMS).includes(setName.substring(0, teamNameIdx)));
+    }
+}
 
 function showFormes(formeObj, setName, pokemonName, pokemon) {
     var defaultForme = 0;
@@ -1580,7 +1599,7 @@ function calcMinMaxDamage(damage, hits) {
 }
 
 //NOTE: returning a negative number indicates that the move heals more damage overall for the user
-function calcUserHP(move, user, target, minDamage, maxDamage) {
+function calcUserHP(move, user, target, minDamage, maxDamage, isLeechSeed) {
     var userMinDamage = 0, userMaxDamage = 0;
     var targetMax = target.curHP;   //done because the user cannot heal/take more HP than what they can get from the target
     var usedMin = Math.min(minDamage, targetMax), usedMax = Math.min(maxDamage, targetMax);
@@ -1625,8 +1644,8 @@ function calcUserHP(move, user, target, minDamage, maxDamage) {
             }
         }
         else if (move.name == "Pain Split") {
-            userMinDamage = -1 * minDamage;
-            userMaxDamage = -1 * maxDamage;
+            userMinDamage = user.curHP - Math.floor((user.curHP + targetMax) / 2);
+            userMaxDamage = userMinDamage;
         }
         else if (move.name == "Strength Sap") {
             if (target.boosts[AT] > -6) {
@@ -1682,17 +1701,26 @@ function calcUserHP(move, user, target, minDamage, maxDamage) {
                 userMaxDamage -= Math.max(1, Math.floor(usedMax / (8 * dynamaxHP)));
             }
         }
-        else if (userItem == "Life Orb" && move.category != "Status") {
+        else if (userItem == "Life Orb" && move.category != "Status" && user.ability != "Magic Guard") {
             userMinDamage += Math.max(1, Math.floor(user.maxHP / (10 * dynamaxHP)));
             userMaxDamage += Math.max(1, Math.floor(user.maxHP / (10 * dynamaxHP)));
         }
+    }
+    //Leech Seed check
+    if (isLeechSeed) {
+        let drainMod = Math.floor(target.maxHP / 8);
+        let doesHeal = target.ability != "Liquid Ooze" ? -1 : user.ability == "Magic Guard" ? 0 : 1;
+        let bigRootMod = user.item != 'Big Root' ? 1 : gen >= 5 ? 5324 / 4096 : 1.3;
+
+        userMinDamage += doesHeal * Math.floor(Math.min(target.curHP, drainMod) * bigRootMod);
+        userMaxDamage += doesHeal * Math.floor(Math.min(target.curHP, drainMod) * bigRootMod);
     }
 
     return [Math.round(userMinDamage / user.maxHP * 1000) / 10, Math.round(userMaxDamage / user.maxHP * 1000) / 10];
 }
 
-function userHPResultText(move, user, target, minDamage, maxDamage) {
-    var userHPResult = calcUserHP(move, user, target, minDamage, maxDamage);
+function userHPResultText(move, user, target, minDamage, maxDamage, isLeechSeed) {
+    var userHPResult = calcUserHP(move, user, target, minDamage, maxDamage, isLeechSeed);
     var healOrRecoil;
     if (userHPResult[0] < 0 && userHPResult[1] < 0) {
         healOrRecoil = "healed)";
@@ -1737,14 +1765,14 @@ function calculate() {
         else
             result.damageText = minDamage + " (" + maxPercent + "%)";
         result.koChanceText = p1.moves[i].bp === 0 && p1.moves[i].category !== "Status" ? '<a href="https://www.youtube.com/watch?v=NFZjEgXIl1E&t=21s">how</a>'
-                  : getKOChanceText(result.damage, p1.moves[i], p2, field.getSide(1), p1.ability === 'Bad Dreams');
+           : getKOChanceText(result.damage, p1.moves[i], p2, field.getSide(1), p1.ability === 'Bad Dreams', p1.item === '');
         //result.crit = p1.moves[i].isCrit
         result.hits = p1.moves[i].hits;
         if(p1.moves[i].isOHKO && !($("#p1").find(".move" + (i + 1)).find(".move-z").prop("checked")) && !($("#p1").find(".max").prop("checked"))){
             result.koChanceText = "<a href = 'https://www.youtube.com/watch?v=tdLZCeQco5c'>one-hit KO!</a>"; //dank memes
         }
         $(resultLocations[0][i].move + " + label").text(p1.moves[i].name.replace("Hidden Power ", "HP "));
-        $(resultLocations[0][i].damage).text(minPercent + " - " + maxPercent + "%" + userHPResultText(p1.moves[i], p1, p2, minDamage, maxDamage));
+        $(resultLocations[0][i].damage).text(minPercent + " - " + maxPercent + "%" + userHPResultText(p1.moves[i], p1, p2, minDamage, maxDamage, field.getSide(1).isLeechSeed));
         if (maxPercent > highestMaxPercent) {
             highestMaxPercent = maxPercent;
             bestResult = $(resultLocations[0][i].move);
@@ -1757,14 +1785,14 @@ function calculate() {
         maxPercent = Math.floor(maxDamage * 1000 / p1.maxHP) / 10;
         result.damageText = minDamage + "-" + maxDamage + " (" + minPercent + " - " + maxPercent + "%)";
         result.koChanceText = p2.moves[i].bp === 0 && p2.moves[i].category !== "Status" ? '<a href="https://www.youtube.com/watch?v=NFZjEgXIl1E&t=21s">how</a>'
-                : getKOChanceText(result.damage, p2.moves[i], p1, field.getSide(0), p2.ability === 'Bad Dreams');
+                : getKOChanceText(result.damage, p2.moves[i], p1, field.getSide(0), p2.ability === 'Bad Dreams', p2.item === '');
         //result.crit = p2.moves[i].isCrit
         result.hits = p2.moves[i].hits;
         if (p2.moves[i].isOHKO && !($("#p2").find(".move" + (i + 1)).find(".move-z").prop("checked")) && !($("#p2").find(".max").prop("checked"))){
             result.koChanceText = "<a href = 'https://www.youtube.com/watch?v=KGzH7ZR4BXs&t=19s'>is it a one-hit KO?!</a>";
         }
         $(resultLocations[1][i].move + " + label").text(p2.moves[i].name.replace("Hidden Power ", "HP "));
-        $(resultLocations[1][i].damage).text(minPercent + " - " + maxPercent + "%" + userHPResultText(p2.moves[i], p2, p1, minDamage, maxDamage));
+        $(resultLocations[1][i].damage).text(minPercent + " - " + maxPercent + "%" + userHPResultText(p2.moves[i], p2, p1, minDamage, maxDamage, field.getSide(0).isLeechSeed));
         if (maxPercent > highestMaxPercent) {
             highestMaxPercent = maxPercent;
             bestResult = $(resultLocations[1][i].move);
@@ -1930,7 +1958,7 @@ function Pokemon(pokeInfo) {
         lockItemCheck = "Griseous Core";
         //lockItemCheck = LOCK_ITEM_LOOKUP[''];               
     if (lockItemCheck !== undefined) {
-        var NAME_NON_MATCH_CHECK = ['Ultra Necrozma', 'Mega Floette', 'Mega Zygarde', 'Mega Meowstic'/*, 'Mega Tatsugiri', 'Mega Magearna'*/]; //Last 3 are for future proofing just in case
+        var NAME_NON_MATCH_CHECK = ['Ultra Necrozma', 'Mega Floette', 'Mega Zygarde', 'Mega Meowstic', 'Mega Tatsugiri', 'Mega Magearna']; //Last 3 are for future proofing just in case
         if (this.name && pokemonName && (this.name.includes(pokemonName) || NAME_NON_MATCH_CHECK.includes(this.name))) {    //if this if statement isn't here then sets won't change items from locked items properly
             pokeInfo.find(".item").val(lockItemCheck);
             pokeInfo.find(".item").trigger('change.select2');
@@ -2118,6 +2146,11 @@ function Field() {
     var isRedItem = [$("#redItemR").prop("checked"), $("#redItemL").prop("checked")]; // affects attacks against opposite side
     var isBlueItem = [$("#blueItemL").prop("checked"), $("#blueItemR").prop("checked")];
     var isCharge = [$("#chargeR").prop("checked"), $("#chargeL").prop("checked")]; // affects attacks against opposite side
+	var isLeechSeed = [$("#leechSeedL").prop("checked"), $("#leechSeedR").prop("checked")];
+    var isCurse = [$("#curseL").prop("checked"), $("#curseR").prop("checked")];
+	var isBinding = [$("#bindingL").prop("checked"), $("#bindingR").prop("checked")];
+	var isFlashFireChamps = /*(!isNeutralizingGas) ? */[$("#flashFireChampsR").prop("checked"), $("#flashFireChampsL").prop("checked")]/* : false*/;
+    //Current guess is, given that it's now a status, it won't go away when Neutralizing Gas is active
 
     this.getNeutralGas = function () {
         return isNeutralizingGas;
@@ -2141,11 +2174,11 @@ function Field() {
         terrain = "";
     };
     this.getSide = function (i) {
-        return new Side(format, terrain, weather, isGravity, isSR[i], spikes[i], isReflect[i], isLightScreen[i], isForesight[i], isHelpingHand[i], isFriendGuard[i], isBattery[i], isProtect[i], isPowerSpot[i], isSteelySpirit[i], isNeutralizingGas, isGMaxField[i], isFlowerGiftSpD[i], isFlowerGiftAtk[i], isTailwind[i], isSaltCure[i], isAuroraVeil[i], isSwamp[i], isSeaFire[i], isRedItem[i], isBlueItem[i], isCharge[i]);
+        return new Side(format, terrain, weather, isGravity, isSR[i], spikes[i], isReflect[i], isLightScreen[i], isForesight[i], isHelpingHand[i], isFriendGuard[i], isBattery[i], isProtect[i], isPowerSpot[i], isSteelySpirit[i], isNeutralizingGas, isGMaxField[i], isFlowerGiftSpD[i], isFlowerGiftAtk[i], isTailwind[i], isSaltCure[i], isAuroraVeil[i], isSwamp[i], isSeaFire[i], isRedItem[i], isBlueItem[i], isCharge[i], isLeechSeed[i], isCurse[i], isBinding[i], isFlashFireChamps[i]);
     };
 }
 
-function Side(format, terrain, weather, isGravity, isSR, spikes, isReflect, isLightScreen, isForesight, isHelpingHand, isFriendGuard, isBattery, isProtect, isPowerSpot, isSteelySpirit, isNeutralizingGas, isGmaxField, isFlowerGiftSpD, isFlowerGiftAtk, isTailwind, isSaltCure, isAuroraVeil, isSwamp, isSeaFire, isRedItem, isBlueItem, isCharge) {
+function Side(format, terrain, weather, isGravity, isSR, spikes, isReflect, isLightScreen, isForesight, isHelpingHand, isFriendGuard, isBattery, isProtect, isPowerSpot, isSteelySpirit, isNeutralizingGas, isGmaxField, isFlowerGiftSpD, isFlowerGiftAtk, isTailwind, isSaltCure, isAuroraVeil, isSwamp, isSeaFire, isRedItem, isBlueItem, isCharge, isLeechSeed, isCurse, isBinding, isFlashFireChamps) {
     this.format = format;
     this.terrain = terrain;
     this.weather = weather;
@@ -2173,15 +2206,20 @@ function Side(format, terrain, weather, isGravity, isSR, spikes, isReflect, isLi
     this.isRedItem = isRedItem;
     this.isBlueItem = isBlueItem;
     this.isCharge = isCharge;
+	this.isLeechSeed = isLeechSeed;
+    this.isCurse = isCurse;
+    this.isBinding = isBinding;
+    this.isFlashFireChamps = isFlashFireChamps;
 }
 
 var gen, pokedex, setdex, setdexCustom, typeChart, moves, abilities, items, STATS, calculateAllMoves, calcHP, calcStat;
 
 $(".gen").change(function () {
     var genStr = $(this).val();
+	let isMainCalcPage = !(['7.5', '9.5'].includes(genStr));
     gen = +genStr;
 
-    if (!(genStr.includes('.'))) {
+    if (isMainCalcPage) {
         localStorage.setItem("gen", gen);
     }
 
@@ -2328,6 +2366,9 @@ $(".gen").change(function () {
     $(".gen-specific.g" + gen).show();
     $(".gen-specific").not(".g" + gen).hide();
     loadSetdexScript();
+	if (isMainCalcPage) {
+        loadSavedTeams();
+    }
     if (gen >= 5) {
         if (isCustomMods) {
             $(".custom-mods-group").show();
@@ -2398,13 +2439,22 @@ $(".gen").change(function () {
     $("select.ability").find("option").remove().end().append("<option value=\"\">(other)</option>" + abilityOptions);
     var itemOptions = getSelectOptions(items, true);
     $("select.item").find("option").remove().end().append("<option value=\"\">(none)</option>" + itemOptions);
-
+	if (isMainCalcPage) {
+        var savedTeamSelection = getSelectOptions(Object.keys(SAVED_TEAMS), true);
+        $("select.team-selector").find("option").remove().end().append("<option value=\"\">---</option>" + savedTeamSelection);
+    }
+	
     $(".delset").hide();
     resetSetSelectors();
     $(".sidebarMon").hide();
     $(".sidebarAdd").show();
-    loadSidebar(1);
-    loadSidebar(2);
+    if (isMainCalcPage) {
+        initialLoadSidebar();
+    }
+    else {
+        loadSidebar(1);
+        loadSidebar(2);
+    }
 });
 
 function clearField() {
@@ -2465,6 +2515,14 @@ function clearField() {
     //$("#redItemR").prop("checked", false);
     //$("#blueItemL").prop("checked", false);
     //$("#blueItemR").prop("checked", false);
+	$("#leechSeedL").prop("checked", false);
+    $("#leechSeedR").prop("checked", false);
+    $("#curseL").prop("checked", false);
+    $("#curseR").prop("checked", false);
+    $("#bindingL").prop("checked", false);
+    $("#bindingR").prop("checked", false);
+    $("#flashFireChampsL").prop("checked", false);
+    $("#flashFireChampsR").prop("checked", false);
     if (gen == 7.5) {
         $("#singles").prop("checked", true);
     }
@@ -2645,6 +2703,10 @@ function resetSetSelectors() {
 
 $(document).ready(function () {
     checkaprilfools();
+	    if (localStorage["team_names_updated"] != "true" && !(['Legends: Z-A Damage Calculator', "Let's Go: Pikachu/Eevee Damage Calculator"].includes($('.title-text')[0].textContent))) {
+        oldToNewTeamNames();
+    }
+    storedSetFixes();
     $(".stellar-btn").hide();
     getGen();
     $(".terrain-trigger").bind("change keyup", getTerrainEffects);
@@ -2672,8 +2734,15 @@ $(document).ready(function () {
             return text.toUpperCase().indexOf(term.toUpperCase()) === 0 || text.toUpperCase().includes(" " + term.toUpperCase());
         }
     });
+	$(".team-selector").select2({
+        dropdownAutoWidth: true,
+        matcher: function (term, text) {
+            // 2nd condition is for ease of use
+            return text.toUpperCase().indexOf(term.toUpperCase()) === 0 || text.toUpperCase().includes(" " + term.toUpperCase());
+        }
+    });
+    setResultDisplay();
     resetSetSelectors();
-    storedSetFixes();
 });
 
 //var testCalls = 0;

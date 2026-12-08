@@ -17837,8 +17837,8 @@ var POKEDEX_ZA_NATDEX = $.extend(true, {}, POKEDEX_SV_NATDEX, {
         "isAlternateForme": true,
     },
     "Mega Chandelure": {
-        "t1": "Fire",
-        "t2": "Ghost",
+        "t1": "Ghost",
+        "t2": "Fire",
         "bs": {
             "hp": 60,
             "at": 75,
@@ -18179,6 +18179,7 @@ var POKEDEX_ZA_NATDEX = $.extend(true, {}, POKEDEX_SV_NATDEX, {
             "sp": 67,
         },
         "w": 570,
+		"ab": "Water Compaction",
         "isAlternateForme": true,
     },
     "Mega Darkrai": {
@@ -18322,6 +18323,7 @@ var POKEDEX_ZA_NATDEX = $.extend(true, {}, POKEDEX_SV_NATDEX, {
             "sp": 92,
         },
         "w": 24,
+		"ab": "Special Order",
         "isAlternateForme": true,
     },
     "Mega Baxcalibur": {
@@ -18447,9 +18449,14 @@ var POKEDEX_CHAMPIONS = {};
     'Mega Scrafty', 'Mega Eelektross', 'Mega Pyroar', 'Mega Malamar', 'Mega Barbaracle', 'Mega Dragalge', 'Mega Falinks',
         //Regulation M-C additions
     'Wigglytuff', 'Persian', "Farfetch'd", 'Mr. Mime', 'Swalot', 'Salamence', 'Gogoat', 'Golisopod', 'Rillaboom', 'Cinderace', 'Inteleon', 'Thievul', 'Toxtricity',
-    'Graploct', 'Perrserker', "Sirfetch'd", 'Pincurchin', 'Indeedee', 'Pawmot', 'Arboliva', 'Squawkabilly', 'Mabosstiff', 'Baxcalibur',
+    'Grapploct', 'Perrserker', "Sirfetch'd", 'Pincurchin', 'Indeedee', 'Pawmot', 'Arboliva', 'Squawkabilly', 'Mabosstiff', 'Baxcalibur',
     //Forms of Regulation M-C additions
     'Persian-Alola', 'Mega Absol Z', 'Mega Salamence', 'Mega Garchomp Z', 'Mega Lucario Z', 'Mega Golisopod', 'Indeedee-F', 'Mega Baxcalibur',
+	    //Regulation M-D additions
+    'Grumpig', 'Flygon', 'Zangoose', 'Seviper', 'Kecleon', 'Regirock', 'Regice', 'Registeel', 'Latias', 'Latios', 'Porygon-Z', 'Heatran', 'Regigigas', 'Cryogonal',
+    'Cobalion', 'Terrakion', 'Virizion', 'Regieleki', 'Regidrago', 'Grafaiai', 'Flamigo', 'Dondozo', 'Tatsugiri',
+    //Forms of Regulation M-D additions
+    'Mega Latias','Mega Latios', 'Mega Heatran', 'Mega Tatsugiri',
 ].forEach(e => POKEDEX_CHAMPIONS[e] = POKEDEX_ZA_NATDEX[e]);
 
 //performs deep copy; necessary to preserve form data for nat dex

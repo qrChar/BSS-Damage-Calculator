@@ -38,6 +38,7 @@
             </div>
         </div>
         <div class="wrapper">
+			<div id="toast">Copied to Clipboard.</div>
             <div>
                 <span class="title-text">Champions Damage Calculator</span>
                 <span class="generations" title="Select the generation.">
@@ -67,9 +68,7 @@
 			<p>BSS damage calculator. Adapted for BSS by <a href="https://www.smogon.com/forums/members/qrchar.159382/">qrChar</a> (I'm working this out as I go)</p>
             <p>Original VGC 2026 calculator maintainenance by Alex Collins (<a href="https://twitter.com/nerd_of_now">@nerd_of_now</a>). Basis of the calculator by Jake White (<a href="https://twitter.com/squirrelboydev" target="_blank" rel="noopener noreferrer">@squirrelboydev</a>).</p>
             <p>
-                Pokémon Champions is here! We're working on curating sets for Regulation M-C.
-                <!--With VGC 2018 getting its own ladder for the month, Gen 7 sets have been updated to be better tuned to the format!-->
-                <!--<br><b><u>This calculator contains spoilers for the Indigo Disk DLC.</u></b> This includes Pokémon, moves, abilities, items, and the new Tera Type. Use at your own discretion.-->
+                Pokémon Champions is here! We're working on curating sets for Regulation M-D.
             </p>
             <select style="float:right;" class="hide calc-trigger gen-specific g10" id="toggleResult" onchange="toggleResultDisplay(this.value)">
                 <option value="SPs">SPs</option>
@@ -123,10 +122,10 @@
                         <input type="checkbox" class="set-toggle" /> Custom sets only
                     </div>
                     <div class="info-group">
-                        <!--<div class="sidebarTeam" id="tL" style="float:right;">
-                        <input class="namet" value="Untitled" style="width:100px;"/>
-                        <button class="renamet" id="renameL" type="button" title="Rename the current team.">Rename</button>
-                    </div>-->
+                        <div class="sidebarTeam" id="tL" style="float:right;">
+                            <input type="text" class="team-name" id="p1-team-name" value="---" style="width:100px;" onchange="changeTeamName(1, this.value)" />
+                            <button class="new-team" id="p1-new-team" type="button" title="Create a new team. The loaded team will be saved." onclick="newTeam(1)">New Team</button>
+                        </div>
                         <div>
                             <label>Type</label>
                             <select class="type1 terrain-trigger calc-trigger"></select>
@@ -153,43 +152,46 @@
                             <input class="weight calc-trigger" value="10.0" />
                         </div>
                     </div>
-                    <div class="gen-specific g3 g4 g5 g6 g7 g8 g9 g10" style="float:right;">
-                        <div class="sidebarSlot hide" id="l1">
-                            <button class="pkmnsc" id="pkmnL1" type="button" onclick="loadSidebarSlot(1,1)"><img id="pkmnL1I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editL1" type="button" onclick="editSidebarSlot(1,1)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashL1" type="button" onclick="removeSidebarSlot(1,1)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                    <div class="gen-specific g3 g4 g5 g6 g7 g8 g9 g10" id="p1-team-group" style="float:right;">
+                        <div id="p1-team-select-div">
+                            <select class="team-selector small-select" id="p1-team-select" value="Untitled #"></select>
                         </div>
-                        <div class="sidebarSlot hide" id="l2">
-                            <button class="pkmnsc" id="pkmnL2" type="button" onclick="loadSidebarSlot(1,2)"><img id="pkmnL2I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editL2" type="button" onclick="editSidebarSlot(1,2)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashL2" type="button" onclick="removeSidebarSlot(1,2)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                        <div class="sidebarSlot hide" id="p1-slot1">
+                            <button class="pkmnsc" id="p1-pkmn1" type="button" onclick="loadSidebarSlot(1,1)"><img class="menu-sprite" id="p1-pkmn1-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p1-edit1" type="button" onclick="editSidebarSlot(1,1)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p1-trash1" type="button" onclick="removeSidebarSlot(1,1)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarSlot hide" id="l3">
-                            <button class="pkmnsc" id="pkmnL3" type="button" onclick="loadSidebarSlot(1,3)"><img id="pkmnL3I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editL3" type="button" onclick="editSidebarSlot(1,3)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashL3" type="button" onclick="removeSidebarSlot(1,3)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                        <div class="sidebarSlot hide" id="p1-slot2">
+                            <button class="pkmnsc" id="p1-pkmn2" type="button" onclick="loadSidebarSlot(1,2)"><img class="menu-sprite" id="p1-pkmn2-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p1-edit2" type="button" onclick="editSidebarSlot(1,2)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p1-trash2" type="button" onclick="removeSidebarSlot(1,2)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarSlot hide" id="l4">
-                            <button class="pkmnsc" id="pkmnL4" type="button" onclick="loadSidebarSlot(1,4)"><img id="pkmnL4I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editL4" type="button" onclick="editSidebarSlot(1,4)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashL4" type="button" onclick="removeSidebarSlot(1,4)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                        <div class="sidebarSlot hide" id="p1-slot3">
+                            <button class="pkmnsc" id="p1-pkmn3" type="button" onclick="loadSidebarSlot(1,3)"><img class="menu-sprite" id="p1-pkmn3-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p1-edit3" type="button" onclick="editSidebarSlot(1,3)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p1-trash3" type="button" onclick="removeSidebarSlot(1,3)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarSlot hide" id="l5">
-                            <button class="pkmnsc" id="pkmnL5" type="button" onclick="loadSidebarSlot(1,5)"><img id="pkmnL5I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editL5" type="button" onclick="editSidebarSlot(1,5)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashL5" type="button" onclick="removeSidebarSlot(1,5)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                        <div class="sidebarSlot hide" id="p1-slot4">
+                            <button class="pkmnsc" id="p1-pkmn4" type="button" onclick="loadSidebarSlot(1,4)"><img class="menu-sprite" id="p1-pkmn4-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p1-edit4" type="button" onclick="editSidebarSlot(1,4)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p1-trash4" type="button" onclick="removeSidebarSlot(1,4)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarSlot hide" id="l6">
-                            <button class="pkmnsc" id="pkmnL6" type="button" onclick="loadSidebarSlot(1,6)"><img id="pkmnL6I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editL6" type="button" onclick="editSidebarSlot(1,6)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashL6" type="button" onclick="removeSidebarSlot(1,6)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                        <div class="sidebarSlot hide" id="p1-slot5">
+                            <button class="pkmnsc" id="p1-pkmn5" type="button" onclick="loadSidebarSlot(1,5)"><img class="menu-sprite" id="p1-pkmn5-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p1-edit5" type="button" onclick="editSidebarSlot(1,5)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p1-trash5" type="button" onclick="removeSidebarSlot(1,5)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarAdd" id="sbL">
-                            <button class="addsc" id="addL" type="button" onclick="addSidebarSlot(1)" title="Add the current Pokémon to the sidebar.">+</button>
+                        <div class="sidebarSlot hide" id="p1-slot6">
+                            <button class="pkmnsc" id="p1-pkmn6" type="button" onclick="loadSidebarSlot(1,6)"><img class="menu-sprite" id="p1-pkmn6-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p1-edit6" type="button" onclick="editSidebarSlot(1,6)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p1-trash6" type="button" onclick="removeSidebarSlot(1,6)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarExportDelete hide" id="edL">
-                            <button class="halfsc" id="exportL" type="button" onclick="exportSidebarTeam(1)" title="Export all Pokémon sets on the sidebar.">Export Team</button>
-                            <button class="halfsc" id="deleteL" type="button" onclick="clearSidebar(1)" title="Remove all Pokémon sets on the sidebar."><img width="10" height="10" src="image_res/scorch.png" /></button>
+                        <div class="sidebarAdd" id="sb-add1">
+                            <button class="addsc" id="p1-add" type="button" onclick="addSidebarSlot(1)" title="Add the current Pokémon to the sidebar.">+</button>
+                        </div>
+                        <div class="sidebarExportDelete hide" id="exp-del1">
+                            <button class="halfsc" id="p1-export" type="button" onclick="exportSidebarTeam(1)" title="Export all Pokémon sets on the sidebar.">Export Team</button>
+                            <button class="halfsc" id="p1-delete" type="button" onclick="clearSidebar(1)" style="float:right;" title="Delete this team from the list of teams."><img width="10" height="10" src="image_res/scorch.png" /></button>
                         </div>
                     </div>
                     <div class="info-group">
@@ -244,7 +246,7 @@
                         <select class="move-type calc-trigger"></select>
                         <select class="move-cat calc-trigger gen-specific g4 g5 g6 g7 g8 g9 g10"><option value="Physical">Physical</option><option value="Special">Special</option><option value="Status">Status</option></select>
                         <input class="move-crit calc-trigger btn-input" type="checkbox" id="critL1" /><label class="btn crit-btn" for="critL1" title="Force this attack to be a critical hit?">Crit</label>
-                        <input class="move-z calc-trigger btn-input" type="checkbox" id="zL1" /><label class="btn x-btn gen-specific g7" for="zL1" title="Use the corresponding Z-Move?">Z-Move</label>
+                        <input class="move-z calc-trigger btn-input" type="checkbox" id="zL1" /><label class="btn x-btn gen-specific g7 natdex-specific n8 n9 n10" for="zL1" title="Use the corresponding Z-Move?">Z-Move</label>
                         <select class="move-hits calc-trigger hide"><option value="1">1 hit</option><option value="2">2 hits</option><option value="3">3 hits</option><option value="4">4 hits</option><option value="5">5 hits</option><option value="6">6 hits</option><option value="7">7 hits</option><option value="8">8 hits</option><option value="9">9 hits</option><option value="10">10 hits</option></select>
                         <input class="move-double calc-trigger btn-input hide" type="checkbox" id="doubleL1" /><label class="double-btn btn x-btn" for="doubleL1" title="Force this attack to deal double damage?">2x BP</label>
                         <select class="move-pledge calc-trigger hide"><option value="Grass Pledge">Grass Pledge</option><option value="Fire Pledge">Fire Pledge</option><option value="Water Pledge">Water Pledge</option></select>
@@ -258,7 +260,7 @@
                         <select class="move-type calc-trigger"></select>
                         <select class="move-cat calc-trigger gen-specific g4 g5 g6 g7 g8 g9 g10"><option value="Physical">Physical</option><option value="Special">Special</option><option value="Status">Status</option></select>
                         <input class="move-crit calc-trigger btn-input" type="checkbox" id="critL2" /><label class="btn crit-btn" for="critL2" title="Force this attack to be a critical hit?">Crit</label>
-                        <input class="move-z calc-trigger btn-input" type="checkbox" id="zL2" /><label class="btn x-btn gen-specific g7" for="zL2" title="Use the corresponding Z-Move?">Z-Move</label>
+                        <input class="move-z calc-trigger btn-input" type="checkbox" id="zL2" /><label class="btn x-btn gen-specific g7 natdex-specific n8 n9 n10" for="zL2" title="Use the corresponding Z-Move?">Z-Move</label>
                         <select class="move-hits calc-trigger hide"><option value="1">1 hit</option><option value="2">2 hits</option><option value="3">3 hits</option><option value="4">4 hits</option><option value="5">5 hits</option><option value="6">6 hits</option><option value="7">7 hits</option><option value="8">8 hits</option><option value="9">9 hits</option><option value="10">10 hits</option></select>
                         <input class="move-double calc-trigger btn-input hide" type="checkbox" id="doubleL2" /><label class="double-btn btn x-btn" for="doubleL2" title="Force this attack to deal double damage?">2x BP</label>
                         <select class="move-pledge calc-trigger hide"><option value="Grass Pledge">Grass Pledge</option><option value="Fire Pledge">Fire Pledge</option><option value="Water Pledge">Water Pledge</option></select>
@@ -272,7 +274,7 @@
                         <select class="move-type calc-trigger"></select>
                         <select class="move-cat calc-trigger gen-specific g4 g5 g6 g7 g8 g9 g10"><option value="Physical">Physical</option><option value="Special">Special</option><option value="Status">Status</option></select>
                         <input class="move-crit calc-trigger btn-input" type="checkbox" id="critL3" /><label class="btn crit-btn" for="critL3" title="Force this attack to be a critical hit?">Crit</label>
-                        <input class="move-z calc-trigger btn-input" type="checkbox" id="zL3" /><label class="btn x-btn gen-specific g7" for="zL3" title="Use the corresponding Z-Move?">Z-Move</label>
+                        <input class="move-z calc-trigger btn-input" type="checkbox" id="zL3" /><label class="btn x-btn gen-specific g7 natdex-specific n8 n9 n10" for="zL3" title="Use the corresponding Z-Move?">Z-Move</label>
                         <select class="move-hits calc-trigger hide"><option value="1">1 hit</option><option value="2">2 hits</option><option value="3">3 hits</option><option value="4">4 hits</option><option value="5">5 hits</option><option value="6">6 hits</option><option value="7">7 hits</option><option value="8">8 hits</option><option value="9">9 hits</option><option value="10">10 hits</option></select>
                         <input class="move-double calc-trigger btn-input hide" type="checkbox" id="doubleL3" /><label class="double-btn btn x-btn" for="doubleL3" title="Force this attack to deal double damage?">2x BP</label>
                         <select class="move-pledge calc-trigger hide"><option value="Grass Pledge">Grass Pledge</option><option value="Fire Pledge">Fire Pledge</option><option value="Water Pledge">Water Pledge</option></select>
@@ -286,7 +288,7 @@
                         <select class="move-type calc-trigger"></select>
                         <select class="move-cat calc-trigger gen-specific g4 g5 g6 g7 g8 g9 g10"><option value="Physical">Physical</option><option value="Special">Special</option><option value="Status">Status</option></select>
                         <input class="move-crit calc-trigger btn-input" type="checkbox" id="critL4" /><label class="btn crit-btn" for="critL4" title="Force this attack to be a critical hit?">Crit</label>
-                        <input class="move-z calc-trigger btn-input" type="checkbox" id="zL4" /><label class="btn x-btn gen-specific g7" for="zL4" title="Use the corresponding Z-Move?">Z-Move</label>
+                        <input class="move-z calc-trigger btn-input" type="checkbox" id="zL4" /><label class="btn x-btn gen-specific g7 natdex-specific n8 n9 n10" for="zL4" title="Use the corresponding Z-Move?">Z-Move</label>
                         <select class="move-hits calc-trigger hide"><option value="1">1 hit</option><option value="2">2 hits</option><option value="3">3 hits</option><option value="4">4 hits</option><option value="5">5 hits</option><option value="6">6 hits</option><option value="7">7 hits</option><option value="8">8 hits</option><option value="9">9 hits</option><option value="10">10 hits</option></select>
                         <input class="move-double calc-trigger btn-input hide" type="checkbox" id="doubleL4" /><label class="double-btn btn x-btn" for="doubleL4" title="Force this attack to deal double damage?">2x BP</label>
                         <select class="move-pledge calc-trigger hide"><option value="Grass Pledge">Grass Pledge</option><option value="Fire Pledge">Fire Pledge</option><option value="Water Pledge">Water Pledge</option></select>
@@ -341,7 +343,7 @@
                         <input class="btn-input calc-trigger" type="radio" name="weather" value="Hail" id="hail" /><label class="btn btn-small btn-right gen-specific g3 g4 g5 g6 g7 g8" for="hail">Hail</label>
                         <input class="btn-input calc-trigger" type="radio" name="weather" value="Snow" id="snow" /><label class="btn btn-small btn-right gen-specific g9 g10" for="snow">Snow</label>
                     </div>
-                    <div class="gen-specific g6 g7" id="primal-weather" style="width: 23em; margin: 5px auto;" title="Select the current weather condition.">
+                    <div class="format-specific gen-specific g6 g7 natdex-specific n8 n9 n10" id="primal-weather" style="width: 23em; margin: 5px auto;" title="Select the current weather condition.">
                         <input class="btn-input calc-trigger" type="radio" name="weather" value="Harsh Sun" id="harsh-sun" /><label class="btn btn-wide btn-left" for="harsh-sun">Harsh Sun</label>
                         <input class="btn-input calc-trigger" type="radio" name="weather" value="Heavy Rain" id="heavy-rain" /><label class="btn btn-wide btn-mid" for="heavy-rain">Heavy Rain</label>
                         <input class="btn-input calc-trigger" type="radio" name="weather" value="Strong Winds" id="strong-winds" /><label class="btn btn-xwide btn-right" for="strong-winds">Strong Winds</label>
@@ -352,7 +354,7 @@
                         <input class="btn-input calc-trigger" type="radio" name="gscWeather" value="Rain" id="gscRain" /><label class="btn btn-small btn-mid" for="gscRain">Rain</label>
                         <input class="btn-input calc-trigger" type="radio" name="gscWeather" value="Sand" id="gscSand" /><label class="btn btn-small btn-right" for="gscSand">Sand</label>
                     </div>
-                    <div class="gen-specific g6 g7 g8 g10" id="auras" style="width: 22em; margin: 5px auto;" title="Select the current radiating aura.">
+                    <div class="format-specific gen-specific g6 g7 g8 g10 natdex-specific n9" id="auras" style="width: 22em; margin: 5px auto;" title="Select the current radiating aura.">
                         <input class="btn-input calc-trigger independent-field" type="checkbox" name="aura" value="Aura Break" id="aura-break" /><label class="gen-specific g6 g7 g8 btn btn-wide btn-left" for="aura-break">Aura Break</label>
                         <div class="gen-specific g10 divider" id="temp-fairyaura">
                             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -360,7 +362,7 @@
                         <input class="btn-input calc-trigger independent-field" type="checkbox" name="aura" value="Fairy Aura" id="fairy-aura" /><label class="btn btn-wide btn-mid" for="fairy-aura">Fairy Aura</label>
                         <input class="btn-input calc-trigger independent-field" type="checkbox" name="aura" value="Dark Aura" id="dark-aura" /><label class="gen-specific g6 g7 g8 btn btn-wide btn-right" for="dark-aura">Dark Aura</label>
                     </div>
-                    <div class="gen-specific g9 ruin-group" style="width: 21em; margin: 5px auto;" title="Select the current active Ruin abilities.">
+                    <div class="format-specific gen-specific g9 ruin-group natdex-specific n10" style="width: 21em; margin: 5px auto;" title="Select the current active Ruin abilities.">
                         <input class="btn-input calc-trigger independent-field" type="checkbox" name="ruin" value="Tablets of Ruin" id="tablets-of-ruin" /><label class="btn btn-xxxxwide btn-left" for="tablets-of-ruin">Tablets of Ruin <u>(-Atk)</u></label>
                         <input class="btn-input calc-trigger independent-field" type="checkbox" name="ruin" value="Vessel of Ruin" id="vessel-of-ruin" /><label class="btn btn-xxxxwide btn-right" for="vessel-of-ruin">Vessel of Ruin <u>(-SpA)</u></label>
                         <br />
@@ -387,7 +389,7 @@
                             <input class="btn-input calc-trigger" type="checkbox" id="protectR" /><label class="btn btn-xwide" for="protectR">Protect</label>
                         </div>
                     </div>
-                    <div class="btn-group gen-specific g3 g4 g5 g6 g7 g8 g9 g10">
+                    <div class="btn-group format-specific gen-specific g3 g4 g5 g6 g7 g8 g9 g10">
                         <div class="left" title="Has this Pokémon's power been boosted by an ally's Helping Hand?">
                             <input class="btn-input calc-trigger" type="checkbox" id="helpingHandL" /><label class="btn btn-xwide" for="helpingHandL">Helping Hand</label>
                         </div>
@@ -429,7 +431,15 @@
                             <input class="btn-input calc-trigger" type="checkbox" id="tailwindR" /><label class="btn btn-xwide" for="tailwindR">Tailwind</label>
                         </div>
                     </div>
-                    <div class="btn-group gen-specific g5 g6 g7 g8 g9">
+					<div class="btn-group">
+						<div class="left" title="Has this Pokémon been afflicted with Leech Seed?">
+                            <input class="btn-input calc-trigger" type="checkbox" id="leechSeedL" /><label class="btn btn-xwide" for="leechSeedL">Leech Seed</label>
+                        </div>
+                        <div class="right" title="Has this Pokémon been afflicted with Leech Seed?">
+                            <input class="btn-input calc-trigger" type="checkbox" id="leechSeedR" /><label class="btn btn-xwide" for="leechSeedR">Leech Seed</label>
+                        </div>
+                    </div>
+                    <div class="btn-group format-specific gen-specific g5 g6 g7 g8 g9">
                         <div class="left" title="Has the opponent set up a sea of fire?">
                             <input class="btn-input calc-trigger" type="checkbox" id="seaFireL" /><label class="btn btn-wide btn-left" for="seaFireL">Sea of Fire</label>
                         </div>
@@ -451,12 +461,20 @@
                             <input class="btn-input calc-trigger" type="checkbox" id="gMaxFieldR" /><label class="btn btn-xwide" for="gMaxFieldR">G-Max Field</label>
                         </div>
                     </div>
-                    <div class="btn-group gen-specific g5 g6 g7 g8 g9 g10">
+                    <div class="btn-group format-specific gen-specific g5 g6 g7 g8 g9 g10">
                         <div class="left" title="Is this Pokémon protected by an ally's Friend Guard?">
                             <input class="btn-input calc-trigger" type="checkbox" id="friendGuardL" /><label class="btn btn-xwide" for="friendGuardL">Friend Guard</label>
                         </div>
                         <div class="right" title="Is this Pokémon protected by an ally's Friend Guard?">
                             <input class="btn-input calc-trigger" type="checkbox" id="friendGuardR" /><label class="btn btn-xwide" for="friendGuardR">Friend Guard</label>
+                        </div>
+                    </div>
+					<div class="btn-group gen-specific g10">
+                        <div class="left" title="Has this Pokémon's Flash Fire ability been activated? (Applies even if it loses Flash Fire after activating)">
+                            <input class="btn-input calc-trigger" type="checkbox" id="flashFireChampsL" /><label class="btn btn-xxwide" for="flashFireChampsL">Flash Fire Boost</label>
+                        </div>
+                        <div class="right" title="Has this Pokémon's Flash Fire ability been activated? (Applies even if it loses Flash Fire after activating)">
+                            <input class="btn-input calc-trigger" type="checkbox" id="flashFireChampsR" /><label class="btn btn-xxwide" for="flashFireChampsR">Flash Fire Boost</label>
                         </div>
                     </div>
                     <div class="btn-group gen-specific g4 g5 g6 g7 g8 g9 g10">
@@ -481,7 +499,7 @@
                             <input class="btn-input calc-trigger" type="radio" name="spikesR" value="3" id="spikesR3" /><label class="btn btn-wide btn-right" for="spikesR3">3 Spikes</label>
                         </div>
                     </div>
-                    <div class="btn-group gen-specific g4 g5 g6 g7 g8" id="flower-gift">
+                    <div class="btn-group format-specific gen-specific g4 g5 g6 g7 g8" id="flower-gift">
                         <div class="left" title="Does this Pokémon's ally have Flower Gift?">
                             <input class="btn-input calc-trigger" type="checkbox" id="flowerGiftL" /><label class="btn btn-xxwide" for="flowerGiftL">Flower Gift</label>
                         </div>
@@ -489,7 +507,7 @@
                             <input class="btn-input calc-trigger" type="checkbox" id="flowerGiftR" /><label class="btn btn-xxwide" for="flowerGiftR">Flower Gift</label>
                         </div>
                     </div>
-                    <div class="btn-group gen-specific g8 g9">
+                    <div class="btn-group format-specific gen-specific g8 g9 g10">
                         <div class="left" title="Does this Pokémon's ally have Steely Spirit?">
                             <input class="btn-input calc-trigger" type="checkbox" id="steelySpiritL" /><label class="btn btn-xwide" for="steelySpiritL">Steely Spirit</label>
                         </div>
@@ -497,7 +515,7 @@
                             <input class="btn-input calc-trigger" type="checkbox" id="steelySpiritR" /><label class="btn btn-xwide" for="steelySpiritR">Steely Spirit</label>
                         </div>
                     </div>
-                    <div class="btn-group gen-specific g8 g9">
+                    <div class="btn-group format-specific gen-specific g8 g9">
                         <div class="left" title="Is this Pokémon boosted by an ally's Power Spot?">
                             <input class="btn-input calc-trigger" type="checkbox" id="powerSpotL" /><label class="btn btn-xwide" for="powerSpotL">Power Spot</label>
                         </div>
@@ -505,7 +523,7 @@
                             <input class="btn-input calc-trigger" type="checkbox" id="powerSpotR" /><label class="btn btn-xwide" for="powerSpotR">Power Spot</label>
                         </div>
                     </div>
-                    <div class="btn-group gen-specific g7 g8 g9">
+                    <div class="btn-group format-specific gen-specific g7 g8 g9">
                         <div class="left" title="Has this Pokémon's power been boosted by an ally's Battery?">
                             <input class="btn-input calc-trigger" type="checkbox" id="batteryL" /><label class="btn btn-xwide" for="batteryL">Battery</label>
                         </div>
@@ -537,7 +555,7 @@
                             <input class="btn-input calc-trigger" type="checkbox" id="evoR" /><label class="btn btn-xwide" for="evoR"><img src="image_res/133.png"><br>Extreme Evoboost</label>
                         </div>
                     </div>
-                    <div class="btn-group gen-specific g9">
+                    <div class="btn-group format-specific gen-specific g9">
                         <div class="left" title="Has this Pokémon eaten a Tatsugiri?">
                             <input class="btn-input calc-trigger" type="checkbox" id="tatsuL" /><label class="btn btn-xwide" for="tatsuL"><img src="image_res/Tatsugiri.png" width="58" height="58"><br>Commander</label>
                         </div>
@@ -553,12 +571,28 @@
                             <input class="btn-input calc-trigger" type="checkbox" id="gscSpikesR" /><label class="btn" for="gscSpikesR">Spikes</label>
                         </div>
                     </div>
-                    <div class="btn-group gen-specific g3 g4 g5 g6 g7 g8 g9">
+					<div class="btn-group gen-specific g2 g3 g4 g5 g6 g7 g8 g9 g10">		
+                        <div class="left" title="Has this Pokémon been afflicted with Curse?">		
+                            <input class="btn-input calc-trigger" type="checkbox" id="curseL" /><label class="btn btn-wide" for="curseL">Curse</label>		
+                        </div>		
+                        <div class="right" title="Has this Pokémon been afflicted with Curse?">		
+                            <input class="btn-input calc-trigger" type="checkbox" id="curseR" /><label class="btn btn-wide" for="curseR">Curse</label>		
+                        </div>		
+                    </div>		
+                    <div class="btn-group">		
+                        <div class="left" title="Has this Pokémon been bound?">		
+                            <input class="btn-input calc-trigger" type="checkbox" id="bindingL" /><label class="btn btn-wide" for="bindingL">Binding</label>		
+                        </div>		
+                        <div class="right" title="Has this Pokémon been bound?">		
+                            <input class="btn-input calc-trigger" type="checkbox" id="bindingR" /><label class="btn btn-wide" for="bindingR">Binding</label>		
+                        </div>		
+                    </div>
+                    <div class="btn-group gen-specific g3 g4 g5 g6 g7 g8 g9 g10">
                         <div class="left" title="Is Charge active for this Pokémon?">
-                            <input class="btn-input calc-trigger" type="checkbox" id="chargeL" /><label class="btn" for="chargeL">Charge</label>
+                            <input class="btn-input calc-trigger" type="checkbox" id="chargeL" /><label class="btn btn-wide" for="chargeL">Charge</label>
                         </div>
                         <div class="right" title="Is Charge active for this Pokémon?">
-                            <input class="btn-input calc-trigger" type="checkbox" id="chargeR" /><label class="btn" for="chargeR">Charge</label>
+                            <input class="btn-input calc-trigger" type="checkbox" id="chargeR" /><label class="btn btn-wide" for="chargeR">Charge</label>
                         </div>
                     </div>
                     <div class="btn-group gen-specific g2 g3 g4 g5 g6 g7">
@@ -582,7 +616,10 @@
                     <button type="button" onclick="savecustom()">Save</button> <button type="button" onclick="deletecustom()">Delete All Custom Sets</button>
                     <br>
                     <br>
-                    <button type="button" onclick="saveCustomSidebar(1)">Import to Left Team</button> <button type="button" style="float:right" onclick="saveCustomSidebar(2)">Import to Right Team</button>
+                    <button type="button" onclick="saveTeamAndLoad(1)">Import to Left Team</button> <button type="button" style="float:right" onclick="saveTeamAndLoad(2)">Import to Right Team</button>
+                    <br>
+                    <br>
+                    <button type="button" id="deleteAllTeamsButton" onclick="deleteAllTeams()">Delete All Teams</button>
                     <p> If you encounter a bug, please report it!</p>
                 </div>
             </div>
@@ -601,6 +638,10 @@
                         <input type="checkbox" class="set-toggle" /> Custom sets only
                     </div>
                     <div class="info-group">
+						<div class="sidebarTeam" id="tR" style="float:right;">
+                            <input type="text" class="team-name" id="p2-team-name" value="---" style="width:100px;" onchange="changeTeamName(2, this.value)" />
+                            <button class="new-team" id="p2-new-team" type="button" title="Create a new team. The loaded team will be saved." onclick="newTeam(2)">New Team</button>
+                        </div>
                         <div>
                             <label>Type</label>
                             <select class="type1 terrain-trigger calc-trigger"></select>
@@ -627,43 +668,47 @@
                             <input class="weight calc-trigger" value="10.0" />
                         </div>
                     </div>
-                    <div class="gen-specific g3 g4 g5 g6 g7 g8 g9 g10" style="float:right;">
-                        <div class="sidebarSlot hide" id="r1">
-                            <button class="pkmnsc" id="pkmnR1" type="button" onclick="loadSidebarSlot(2,1)"><img id="pkmnR1I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editR1" type="button" onclick="editSidebarSlot(2,1)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashR1" type="button" onclick="removeSidebarSlot(2,1)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                  <!--  <div class="gen-specific g3 g4 g5 g6 g7 g8 g9 g10" style="float:right;"> -->
+                        <div class="gen-specific g3 g4 g5 g6 g7 g8 g9 g10" id="p2-team-group" style="float:right;">
+                        <div id="p2-team-select-div">
+                            <select class="team-selector small-select" id="p2-team-select" value="Untitled #"></select>
                         </div>
-                        <div class="sidebarSlot hide" id="r2">
-                            <button class="pkmnsc" id="pkmnR2" type="button" onclick="loadSidebarSlot(2,2)"><img id="pkmnR2I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editR2" type="button" onclick="editSidebarSlot(2,2)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashR2" type="button" onclick="removeSidebarSlot(2,2)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                        <div class="sidebarSlot hide" id="p2-slot1">
+                            <button class="pkmnsc" id="p2-pkmn1" type="button" onclick="loadSidebarSlot(2,1)"><img class="menu-sprite" id="p2-pkmn1-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p2-edit1" type="button" onclick="editSidebarSlot(2,1)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p2-trash1" type="button" onclick="removeSidebarSlot(2,1)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarSlot hide" id="r3">
-                            <button class="pkmnsc" id="pkmnR3" type="button" onclick="loadSidebarSlot(2,3)"><img id="pkmnR3I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editR3" type="button" onclick="editSidebarSlot(2,3)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashR3" type="button" onclick="removeSidebarSlot(2,3)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                        <div class="sidebarSlot hide" id="p2-slot2">
+                            <button class="pkmnsc" id="p2-pkmn2" type="button" onclick="loadSidebarSlot(2,2)"><img class="menu-sprite" id="p2-pkmn2-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p2-edit2" type="button" onclick="editSidebarSlot(2,2)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p2-trash2" type="button" onclick="removeSidebarSlot(2,2)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarSlot hide" id="r4">
-                            <button class="pkmnsc" id="pkmnR4" type="button" onclick="loadSidebarSlot(2,4)"><img id="pkmnR4I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editR4" type="button" onclick="editSidebarSlot(2,4)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashR4" type="button" onclick="removeSidebarSlot(2,4)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                        <div class="sidebarSlot hide" id="p2-slot3">
+                            <button class="pkmnsc" id="p2-pkmn3" type="button" onclick="loadSidebarSlot(2,3)"><img class="menu-sprite" id="p2-pkmn3-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p2-edit3" type="button" onclick="editSidebarSlot(2,3)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p2-trash3" type="button" onclick="removeSidebarSlot(2,3)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarSlot hide" id="r5">
-                            <button class="pkmnsc" id="pkmnR5" type="button" onclick="loadSidebarSlot(2,5)"><img id="pkmnR5I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editR5" type="button" onclick="editSidebarSlot(2,5)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashR5" type="button" onclick="removeSidebarSlot(2,5)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                        <div class="sidebarSlot hide" id="p2-slot4">
+                            <button class="pkmnsc" id="p2-pkmn4" type="button" onclick="loadSidebarSlot(2,4)"><img class="menu-sprite" id="p2-pkmn4-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p2-edit4" type="button" onclick="editSidebarSlot(2,4)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p2-trash4" type="button" onclick="removeSidebarSlot(2,4)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarSlot hide" id="r6">
-                            <button class="pkmnsc" id="pkmnR6" type="button" onclick="loadSidebarSlot(2,6)"><img id="pkmnR6I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editR6" type="button" onclick="editSidebarSlot(2,6)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashR6" type="button" onclick="removeSidebarSlot(2,6)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                        <div class="sidebarSlot hide" id="p2-slot5">
+                            <button class="pkmnsc" id="p2-pkmn5" type="button" onclick="loadSidebarSlot(2,5)"><img class="menu-sprite" id="p2-pkmn5-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p2-edit5" type="button" onclick="editSidebarSlot(2,5)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p2-trash5" type="button" onclick="removeSidebarSlot(2,5)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarAdd" id="sbR">
-                            <button class="addsc" id="addR" type="button" onclick="addSidebarSlot(2)" title="Add the current Pokémon to the sidebar.">+</button>
+                        <div class="sidebarSlot hide" id="p2-slot6">
+                            <button class="pkmnsc" id="p2-pkmn6" type="button" onclick="loadSidebarSlot(2,6)"><img class="menu-sprite" id="p2-pkmn6-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p2-edit6" type="button" onclick="editSidebarSlot(2,6)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p2-trash6" type="button" onclick="removeSidebarSlot(2,6)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarExportDelete hide" id="edR">
-                            <button class="halfsc" id="exportR" type="button" onclick="exportSidebarTeam(2)" title="Export all Pokémon sets on the sidebar.">Export Team</button>
-                            <button class="halfsc" id="deleteR" type="button" onclick="clearSidebar(2)" title="Remove all Pokémon sets on the sidebar."><img width="10" height="10" src="image_res/scorch.png" /></button>
+                        <div class="sidebarAdd" id="sb-add2">
+                            <button class="addsc" id="p2-add" type="button" onclick="addSidebarSlot(2)" title="Add the current Pokémon to the sidebar.">+</button>
+                        </div>
+                        <div class="sidebarExportDelete hide" id="exp-del2">
+                            <button class="halfsc" id="p2-export" type="button" onclick="exportSidebarTeam(2)" title="Export all Pokémon sets on the sidebar.">Export Team</button>
+                            <button class="halfsc" id="p2-delete" type="button" onclick="clearSidebar(2)" title="Delete this team from the list of teams."><img width="10" height="10" src="image_res/scorch.png" /></button>
                         </div>
                     </div>
                     <div class="info-group">
@@ -718,7 +763,7 @@
                         <select class="move-type calc-trigger"></select>
                         <select class="move-cat calc-trigger gen-specific g4 g5 g6 g7 g8 g9 g10"><option value="Physical">Physical</option><option value="Special">Special</option><option value="Status">Status</option></select>
                         <input class="move-crit calc-trigger btn-input" type="checkbox" id="critR1" /><label class="btn crit-btn" for="critR1" title="Force this attack to be a critical hit?">Crit</label>
-                        <input class="move-z calc-trigger btn-input" type="checkbox" id="zR1" /><label class="btn x-btn gen-specific g7" for="zR1" title="Use the corresponding Z-Move?">Z-Move</label>
+                        <input class="move-z calc-trigger btn-input" type="checkbox" id="zR1" /><label class="btn x-btn gen-specific g7 natdex-specific n8 n9 n10" for="zR1" title="Use the corresponding Z-Move?">Z-Move</label>
                         <select class="move-hits calc-trigger hide"><option value="1">1 hit</option><option value="2">2 hits</option><option value="3">3 hits</option><option value="4">4 hits</option><option value="5">5 hits</option><option value="6">6 hits</option><option value="7">7 hits</option><option value="8">8 hits</option><option value="9">9 hits</option><option value="10">10 hits</option></select>
                         <input class="move-double calc-trigger btn-input hide" type="checkbox" id="doubleR1" /><label class="double-btn btn x-btn" for="doubleR1" title="Force this attack to deal double damage?">2x BP</label>
                         <select class="move-pledge calc-trigger hide"><option value="Grass Pledge">Grass Pledge</option><option value="Fire Pledge">Fire Pledge</option><option value="Water Pledge">Water Pledge</option></select>
@@ -732,7 +777,7 @@
                         <select class="move-type calc-trigger"></select>
                         <select class="move-cat calc-trigger gen-specific g4 g5 g6 g7 g8 g9 g10"><option value="Physical">Physical</option><option value="Special">Special</option><option value="Status">Status</option></select>
                         <input class="move-crit calc-trigger btn-input" type="checkbox" id="critR2" /><label class="btn crit-btn" for="critR2" title="Force this attack to be a critical hit?">Crit</label>
-                        <input class="move-z calc-trigger btn-input" type="checkbox" id="zR2" /><label class="btn x-btn gen-specific g7" for="zR2" title="Use the corresponding Z-Move?">Z-Move</label>
+                        <input class="move-z calc-trigger btn-input" type="checkbox" id="zR2" /><label class="btn x-btn gen-specific g7 natdex-specific n8 n9 n10" for="zR2" title="Use the corresponding Z-Move?">Z-Move</label>
                         <select class="move-hits calc-trigger hide"><option value="1">1 hit</option><option value="2">2 hits</option><option value="3">3 hits</option><option value="4">4 hits</option><option value="5">5 hits</option><option value="6">6 hits</option><option value="7">7 hits</option><option value="8">8 hits</option><option value="9">9 hits</option><option value="10">10 hits</option></select>
                         <input class="move-double calc-trigger btn-input hide" type="checkbox" id="doubleR2" /><label class="double-btn btn x-btn" for="doubleR2" title="Force this attack to deal double damage?">2x BP</label>
                         <select class="move-pledge calc-trigger hide"><option value="Grass Pledge">Grass Pledge</option><option value="Fire Pledge">Fire Pledge</option><option value="Water Pledge">Water Pledge</option></select>
@@ -746,7 +791,7 @@
                         <select class="move-type calc-trigger"></select>
                         <select class="move-cat calc-trigger gen-specific g4 g5 g6 g7 g8 g9 g10"><option value="Physical">Physical</option><option value="Special">Special</option><option value="Status">Status</option></select>
                         <input class="move-crit calc-trigger btn-input" type="checkbox" id="critR3" /><label class="btn crit-btn" for="critR3" title="Force this attack to be a critical hit?">Crit</label>
-                        <input class="move-z calc-trigger btn-input" type="checkbox" id="zR3" /><label class="btn x-btn gen-specific g7" for="zR3" title="Use the corresponding Z-Move?">Z-Move</label>
+                        <input class="move-z calc-trigger btn-input" type="checkbox" id="zR3" /><label class="btn x-btn gen-specific g7 natdex-specific n8 n9 n10" for="zR3" title="Use the corresponding Z-Move?">Z-Move</label>
                         <select class="move-hits calc-trigger hide"><option value="1">1 hit</option><option value="2">2 hits</option><option value="3">3 hits</option><option value="4">4 hits</option><option value="5">5 hits</option><option value="6">6 hits</option><option value="7">7 hits</option><option value="8">8 hits</option><option value="9">9 hits</option><option value="10">10 hits</option></select>
                         <input class="move-double calc-trigger btn-input hide" type="checkbox" id="doubleR3" /><label class="double-btn btn x-btn" for="doubleR3" title="Force this attack to deal double damage?">2x BP</label>
                         <select class="move-pledge calc-trigger hide"><option value="Grass Pledge">Grass Pledge</option><option value="Fire Pledge">Fire Pledge</option><option value="Water Pledge">Water Pledge</option></select>
@@ -760,7 +805,7 @@
                         <select class="move-type calc-trigger"></select>
                         <select class="move-cat calc-trigger gen-specific g4 g5 g6 g7 g8 g9 g10"><option value="Physical">Physical</option><option value="Special">Special</option><option value="Status">Status</option></select>
                         <input class="move-crit calc-trigger btn-input" type="checkbox" id="critR4" /><label class="btn crit-btn" for="critR4" title="Force this attack to be a critical hit?">Crit</label>
-                        <input class="move-z calc-trigger btn-input" type="checkbox" id="zR4" /><label class="btn x-btn gen-specific g7" for="zR4" title="Use the corresponding Z-Move?">Z-Move</label>
+                        <input class="move-z calc-trigger btn-input" type="checkbox" id="zR4" /><label class="btn x-btn gen-specific g7 natdex-specific n8 n9 n10" for="zR4" title="Use the corresponding Z-Move?">Z-Move</label>
                         <select class="move-hits calc-trigger hide"><option value="1">1 hit</option><option value="2">2 hits</option><option value="3">3 hits</option><option value="4">4 hits</option><option value="5">5 hits</option><option value="6">6 hits</option><option value="7">7 hits</option><option value="8">8 hits</option><option value="9">9 hits</option><option value="10">10 hits</option></select>
                         <input class="move-double calc-trigger btn-input hide" type="checkbox" id="doubleR4" /><label class="double-btn btn x-btn" for="doubleR4" title="Force this attack to deal double damage?">2x BP</label>
                         <select class="move-pledge calc-trigger hide"><option value="Grass Pledge">Grass Pledge</option><option value="Fire Pledge">Fire Pledge</option><option value="Water Pledge">Water Pledge</option></select>
@@ -821,6 +866,7 @@
         <script type="text/javascript" src="script_res/ability_data.js"></script>
         <script type="text/javascript" src="script_res/item_data.js"></script>
         <script type="text/javascript" src="script_res/move_data.js"></script>
+		<script type="text/javascript" src="script_res/user_teams.js"></script>
         <script type="text/javascript" src="script_res/ap_calc.js"></script>
         <script type="text/javascript" src="script_res/damage_MASTER.js"></script>
         <script type="text/javascript" src="script_res/damage_SV.js"></script>
@@ -835,6 +881,5 @@
         <script type="text/javascript" src="afd_res/noise.js"></script>
         <script type="text/javascript" src="afd_res/pokedex_afd24.js"></script>
         <script type="text/javascript" src="afd_res/setdex_afd24.js"></script>
-        <script type="text/javascript" src="script_res/sidebars.js"></script>
     </body>
 </html>

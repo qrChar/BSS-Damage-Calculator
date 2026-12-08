@@ -494,6 +494,9 @@ var ITEMS_CHAMPIONS = [
     //Regulation M-C additions
     'Leek', 'Rocky Helmet', 'Air Balloon', 'Red Card', 'Binding Band', 'Eject Button', 'Normal Gem', 'Salamencite', 'Terrain Extender',
     'Electric Seed', 'Psychic Seed', 'Misty Seed', 'Grassy Seed', 'Absolite Z', 'Garchompite Z', 'Lucarionite Z', 'Golisopite', 'Baxcalibrite',
+    //Regulation M-D additions
+    'Choice Band', 'Toxic Orb', 'Flame Orb', 'Choice Specs', 'Weakness Policy', 'Assault Vest', 'Latiasite', 'Latiosite', 'Adrenaline Orb', 'Mirror Herb',
+    'Heatranite', 'Tatsugirinite',	
 ];
 
 function getItemBoostType(item) {
@@ -1014,7 +1017,7 @@ var LOCK_ITEM_LOOKUP = {
 };
 
 function cantRemoveItem(defItem, defSpecies, terrain) {
-    return defItem === null || defItem === "" || defItem.indexOf("ium Z") !== -1
+    return defItem === null || defItem === "" || defItem.indexOf("ium Z") !== -1 || canMega(defItem, defSpecies)
         || LOCK_ITEM_LOOKUP[defSpecies] === defItem
         || (defSpecies === "Arceus" && defItem.indexOf(" Plate") !== -1)
         || (defSpecies === "Genesect" && defItem.indexOf(" Drive") !== -1)

@@ -778,6 +778,27 @@ var SETDEX_GEN10 = {
             ],
         },
     },
+    "Zangoose": {
+        "Toxic Boost": {
+            "sps": {
+                "hp": 2,
+                "at": 32,
+                "df": 0,
+                "sa": 0,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Adamant",
+            "ability": "Toxic Boost",
+            "item": "Toxic Orb",
+            "moves": [
+                "Facade",
+                "Quick Attack",
+                "Close Combat",
+                "Knock Off",
+            ],
+        },
+    },	
     "Milotic": {
         "Lefties Bulk": {
             "sps": {
@@ -933,6 +954,105 @@ var SETDEX_GEN10 = {
             ],
         },
 	},
+	"Latias": {
+        "Fast Mega": {
+            "sps": {
+                "hp": 32,
+                "at": 0,
+                "df": 0,
+                "sa": 2,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Timid",
+            "ability": "Levitate",
+            "item": "Latiasite",
+            "moves": [
+                "Mist Ball",
+                "Draco Meteor",
+                "Mystical Fire",
+                "Aura Sphere",
+            ],
+        },
+        "PhysDef Mega": {
+            "sps": {
+                "hp": 32,
+                "at": 0,
+                "df": 32,
+                "sa": 2,
+                "sd": 0,
+                "sp": 0,
+            },
+            "nature": "Bold",
+            "ability": "Levitate",
+            "item": "Latiasite",
+            "moves": [
+                "Mist Ball",
+                "Draco Meteor",
+                "Mystical Fire",
+                "Aura Sphere",
+            ],
+        },
+        "Specs": {
+            "sps": {
+                "hp": 2,
+                "at": 0,
+                "df": 0,
+                "sa": 32,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Timid",
+            "ability": "Levitate",
+            "item": "Choice Specs",
+            "moves": [
+                "Mist Ball",
+                "Draco Meteor",
+                "Mystical Fire",
+                "Aura Sphere",
+            ],
+        },
+    },
+    "Latios": {
+        "Specs": {
+            "sps": {
+                "hp": 2,
+                "at": 0,
+                "df": 0,
+                "sa": 32,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Timid",
+            "ability": "Levitate",
+            "item": "Choice Specs",
+            "moves": [
+                "Luster Purge",
+                "Draco Meteor",
+                "Mystical Fire",
+                "Thunderbolt",
+            ],
+        },
+        "Scarf": {
+             "sps": {
+                "hp": 2,
+                "at": 0,
+                "df": 0,
+                "sa": 32,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Timid",
+            "ability": "Levitate",
+            "item": "Choice Scarf",
+            "moves": [
+                "Luster Purge",
+                "Draco Meteor",
+                "Mystical Fire",
+                "Thunderbolt",
+            ],
+        },
+    },	
 	"Staraptor": {
         "Mega Offensive": {
             "sps": {
@@ -1182,6 +1302,46 @@ var SETDEX_GEN10 = {
             ],
         },
     },
+    "Gliscor": {
+        "PhysDef": {
+            "sps": {
+                "hp": 32,
+                "at": 0,
+                "df": 32,
+                "sa": 0,
+                "sd": 2,
+                "sp": 0,
+            },
+            "nature": "Impish",
+            "ability": "Poison Heal",
+            "item": "Toxic Orb",
+            "moves": [
+                "Earthquake",
+                "Dual Wingbeat",
+                "Knock Off",
+                "U-turn",
+            ],
+        },
+        "SpDef": {
+            "sps": {
+                "hp": 32,
+                "at": 0,
+                "df": 2,
+                "sa": 0,
+                "sd": 32,
+                "sp": 0,
+            },
+            "nature": "Careful",
+            "ability": "Poison Heal",
+            "item": "Toxic Orb",
+            "moves": [
+                "Earthquake",
+                "Dual Wingbeat",
+                "Knock Off",
+                "U-turn",
+            ],
+        },
+    },	
 	"Mamoswine": {
         "Sash": {
             "sps": {
@@ -1297,6 +1457,46 @@ var SETDEX_GEN10 = {
                 "Thunderbolt",
                 "Volt Switch",
                 "Will-O-Wisp",
+            ],
+        },
+    },
+	"Heatran": {
+        "Bulky Offense": {
+            "sps": {
+                "hp": 32,
+                "at": 0,
+                "df": 0,
+                "sa": 32,
+                "sd": 2,
+                "sp": 0,
+            },
+            "nature": "Modest",
+            "ability": "Flash Fire",
+            "item": "Leftovers",
+            "moves": [
+                "Magma Storm",
+                "Flash Cannon",
+                "Earth Power",
+                "Power Gem",
+            ],
+        },
+        "Mega": {
+            "sps": {
+                "hp": 32,
+                "at": 0,
+                "df": 0,
+                "sa": 32,
+                "sd": 2,
+                "sp": 0,
+            },
+            "nature": "Modest",
+            "ability": "Flash Fire",
+            "item": "Heatranite",
+            "moves": [
+                "Magma Storm",
+                "Flash Cannon",
+                "Earth Power",
+                "Power Gem",
             ],
         },
     },
@@ -1471,6 +1671,25 @@ var SETDEX_GEN10 = {
             "nature": "Timid",
             "ability": "Protean",
             "item": "Greninjaite",
+            "moves": [
+                "Ice Beam",
+                "Dark Pulse",
+                "Sludge Wave",
+                "Hydro Pump",
+            ],
+        },
+		"Battle Bond Mega": {
+            "sps": {
+                "hp": 2,
+                "at": 0,
+                "df": 0,
+                "sa": 32,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Timid",
+            "ability": "Battle Bond",
+            "item": "Greninjite",
             "moves": [
                 "Ice Beam",
                 "Dark Pulse",
@@ -1672,18 +1891,18 @@ var SETDEX_GEN10 = {
         },
     },
     "Primarina": {
-        "Mystic Water": {
+        "Assault Vest": {
             "sps": {
                 "hp": 32,
                 "at": 0,
-                "df": 0,
-                "sa": 32,
+                "df": 20,
+                "sa": 14,
                 "sd": 0,
-                "sp": 2,
+                "sp": 0,
             },
-            "nature": "Modest",
+            "nature": "Quiet",
 			"ability": "Torrent",
-            "item": "Mystic Water",
+            "item": "Assault Vest",
             "moves": [
                 "Sparkling Aria",
                 "Moonblast",
@@ -1828,7 +2047,7 @@ var SETDEX_GEN10 = {
         },
     },
     "Rillaboom": {
-        "Grassy Surge": {
+        "Banded": {
             "sps": {
                 "hp": 32,
                 "at": 32,
@@ -1839,7 +2058,26 @@ var SETDEX_GEN10 = {
             },
             "nature": "Adamant",
 			"ability": "Grassy Surge",
-            "item": "Life Orb",
+            "item": "Choice Band",
+            "moves": [
+                "Grassy Glide",
+                "Knock Off",
+                "High Horsepower",
+                "Drum Beating",
+            ],
+        },
+		"Assault Vest": {
+            "sps": {
+                "hp": 32,
+                "at": 32,
+                "df": 0,
+                "sa": 0,
+                "sd": 0,
+                "sp": 2,
+            },
+            "nature": "Adamant",
+            "ability": "Grassy Surge",
+            "item": "Assault Vest",
             "moves": [
                 "Grassy Glide",
                 "Knock Off",
@@ -1924,6 +2162,27 @@ var SETDEX_GEN10 = {
                 "Phantom Force",
                 "Psychic Fangs",
                 "Will-O-Wisp",
+            ],
+        },
+    },
+	"Regieleki": {
+        "Specs": {
+            "sps": {
+                "hp": 2,
+                "at": 0,
+                "df": 0,
+                "sa": 32,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Timid",
+            "ability": "Transistor",
+            "item": "Choice Specs",
+            "moves": [
+                "Thunderbolt",
+                "Hyper Beam",
+                "Ancient Power",
+                "Volt Switch",
             ],
         },
     },
@@ -2025,6 +2284,25 @@ var SETDEX_GEN10 = {
                 "U-turn",
             ],
 		},
+		"Banded": {
+            "sps": {
+                "hp": 2,
+                "at": 32,
+                "df": 0,
+                "sa": 0,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Jolly",
+            "ability": "Protean",
+            "item": "Choice Band",
+            "moves": [
+                "Flower Trick",
+                "Knock Off",
+                "Triple Axel",
+                "U-turn",
+            ],
+        },
 	},
     "Skeledirge": {
         "Physically Defensive": {
@@ -2245,6 +2523,27 @@ var SETDEX_GEN10 = {
                 "Sludge Wave",
                 "Earth Power",
                 "Energy Ball",
+            ],
+        },
+    },
+	"Dondozo": {
+        "PhysDef Curse": {
+            "sps": {
+                "hp": 32,
+                "at": 0,
+                "df": 32,
+                "sa": 0,
+                "sd": 2,
+                "sp": 0,
+            },
+            "nature": "Impish",
+            "ability": "Unaware",
+            "item": "Leftovers",
+            "moves": [
+                "Wave Crash",
+                "Avalanche",
+                "Earthquake",
+                "Body Press",
             ],
         },
     },
