@@ -287,7 +287,7 @@ var SETDEX_GEN5 = {
 			},
 			"nature": "Adamant",
 			"ability": "Guts",
-			"item": "Assault Vest",
+			"item": "Sitrus Berry",
 			"moves": [
 				"Drain Punch",
 				"Mach Punch",
@@ -304,7 +304,7 @@ var SETDEX_GEN5 = {
 			},
 			"nature": "Adamant",
 			"ability": "Iron Fist",
-			"item": "Assault Vest",
+			"item": "Black Belt",
 			"moves": [
 				"Drain Punch",
 				"Mach Punch",
@@ -369,25 +369,6 @@ var SETDEX_GEN5 = {
 		}
 	},
 	"Entei": {
-		"Assault Vest": {
-			"level": 50,
-			"evs": {
-				"hp": "132",
-				"at": "252",
-				"df": "52",
-				"sd": "52",
-				"sp": "20"
-			},
-			"nature": "Adamant",
-			"ability": "Pressure",
-			"item": "Assault Vest",
-			"moves": [
-				"Flare Blitz",
-				"Stone Edge",
-				"Bulldoze",
-				"Extreme Speed"
-			]
-		},
 		"Choice Band": {
 			"level": 50,
 			"evs": {
@@ -1036,24 +1017,7 @@ var SETDEX_GEN5 = {
 				"Earthquake",
 				"Icicle Spear",
 				"Ice Shard",
-				"Knock Off"
-			]
-		},
-		"Assault Vest": {
-			"level": 50,
-			"evs": {
-				"hp": "44",
-				"at": "212",
-				"sd": "252"
-			},
-			"nature": "Adamant",
-			"ability": "Thick Fat",
-			"item": "Assault Vest",
-			"moves": [
-				"Earthquake",
-				"Icicle Spear",
-				"Ice Shard",
-				"Fissure"
+				"Stone Edge"
 			]
 		},
 		"Physically Defensive": {
@@ -1266,7 +1230,7 @@ var SETDEX_GEN5 = {
 		}
 	},
 	"Rhyperior": {
-		"Assault Vest": {
+		"TR Attacker": {
 			"level": 50,
 			"evs": {
 				"at": "252",
@@ -1275,12 +1239,12 @@ var SETDEX_GEN5 = {
 			},
 			"nature": "Adamant",
 			"ability": "Solid Rock",
-			"item": "Assault Vest",
+			"item": "Life Orb",
 			"moves": [
 				"Earthquake",
 				"Rock Blast",
 				"Ice Punch",
-				"Horn Drill"
+				"Megahorn"
 			]
 		}
 	},
